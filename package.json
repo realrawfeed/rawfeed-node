@@ -5,6 +5,13 @@
   "license": "MIT",
   "author": "Rawfeed <contact@rawfeed.io>",
   "homepage": "https://rawfeed.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/realrawfeed/rawfeed-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/realrawfeed/rawfeed-node/issues"
+  },
   "keywords": [
     "rawfeed",
     "market news",
