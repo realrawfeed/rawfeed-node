@@ -1,6 +1,6 @@
 /**
  * Webhook signature verification, to the Standard Webhooks spec (v1).
- * Uses WebCrypto, so it runs on Node 18+, Deno, Bun and edge runtimes.
+ * Uses WebCrypto, so it runs on Node 20+, Deno, Bun and edge runtimes.
  */
 
 /** Headers as a Headers object or a plain/Node-style object (any case, string or string[] values). */
@@ -28,7 +28,7 @@ interface SubtleLike {
 async function subtle(): Promise<SubtleLike> {
   const c = (globalThis as { crypto?: { subtle?: SubtleLike } }).crypto;
   if (c && c.subtle) return c.subtle;
-  // Node 18 has WebCrypto only on node:crypto unless started with --experimental-global-webcrypto.
+  // Older Node versions have WebCrypto only on node:crypto unless started with --experimental-global-webcrypto.
   try {
     const spec = "node:crypto";
     const mod = (await import(spec)) as { webcrypto?: { subtle?: SubtleLike } };

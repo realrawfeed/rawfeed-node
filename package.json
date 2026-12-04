@@ -46,15 +46,15 @@
   ],
   "sideEffects": false,
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/cjs-marker.cjs",
     "typecheck": "tsc -p tsconfig.esm.json --noEmit",
-    "test": "npm run build && node --test \"test/unit/*.test.mjs\"",
-    "test:unit": "node --test \"test/unit/*.test.mjs\"",
-    "test:integration": "node --test \"test/integration/*.test.mjs\"",
+    "test": "npm run build && node scripts/test.mjs test/unit",
+    "test:unit": "node scripts/test.mjs test/unit",
+    "test:integration": "node scripts/test.mjs test/integration",
     "smoke": "node scripts/smoke.mjs",
     "prepack": "npm run build"
   },

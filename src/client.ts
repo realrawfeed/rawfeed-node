@@ -237,7 +237,7 @@ export class Rawfeed {
     this.maxRetries = Math.max(0, options.maxRetries ?? 2);
     const f = options.fetch ?? (globalThis as { fetch?: typeof fetch }).fetch;
     if (typeof f !== "function") {
-      throw new TypeError("No global fetch: use Node 18+, Deno or Bun, or pass { fetch }.");
+      throw new TypeError("No global fetch: use Node 20+, Deno or Bun, or pass { fetch }.");
     }
     this.#fetch = f;
   }

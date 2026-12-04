@@ -2,7 +2,7 @@
 
 The official TypeScript and JavaScript client for the [Rawfeed API](https://rawfeed.dev/): market news and SEC EDGAR filings, with search, paging, a live stream over server-sent events and webhook signature verification.
 
-- No runtime dependencies. Uses the global `fetch`, so it runs on Node 18+, Deno and Bun.
+- No runtime dependencies. Uses the global `fetch`, so it runs on Node 20+, Deno and Bun.
 - ESM and CommonJS builds, with TypeScript types.
 - Retries rate-limited (429 `rate_limited`), 5xx and network failures, honouring `Retry-After`.
 
